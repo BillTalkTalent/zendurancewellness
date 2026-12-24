@@ -291,6 +291,20 @@ a{color:#1E3B34}a:hover{color:#122520}
 .faq[open] .svc-chev{transform:rotate(45deg);background:#1E3B34;border-color:#1E3B34;color:#FFFFFF}
 @media (max-width:640px){.faq>p{padding-right:0!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* email choice window */
+.mailpick{border:0;border-radius:20px;padding:40px 32px 32px;width:min(440px,calc(100vw - 32px));box-sizing:border-box;background:#FFFFFF;color:#1B1F1D;font-family:'Figtree',system-ui,sans-serif;box-shadow:0 24px 60px rgba(27,31,29,.25)}
+.mailpick::backdrop{background:rgba(27,31,29,.45)}
+.mailpick h2{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:30px;line-height:1.15}
+.mailpick p{margin:10px 0 0;font-size:16px;line-height:1.5;color:#3D4440}
+.mailpick-addr{display:block;margin-top:2px;font-weight:600;color:#1B1F1D;overflow-wrap:anywhere;user-select:all}
+.mailpick-actions{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.mp-btn{display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;padding:12px 20px;border-radius:999px;border:1px solid #B9B6AC;background:#FFFFFF;color:#1B1F1D;font:600 15px 'Figtree',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.mp-btn:hover{background:#F1F2EE;color:#1B1F1D}
+.mp-primary{background:#1E3B34;border-color:#1E3B34;color:#FFFFFF}
+.mp-primary:hover{background:#122520;color:#FFFFFF}
+.mailpick-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:26px;line-height:1;color:#4A514D;cursor:pointer}
+.mailpick-x:hover{background:#F1F2EE}
+.mp-status{min-height:1.5em;font-size:14px!important;text-align:center}
 </style>
 </head>
 <body>
@@ -534,6 +548,18 @@ a{color:#1E3B34}a:hover{color:#122520}
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; font-size: 13px; color: #5B625E">© 2026 Zendurance Wellness LLC</div>
 </footer>
 
+<dialog id="mailpick" class="mailpick" aria-labelledby="mailpick-title">
+<form method="dialog"><button class="mailpick-x" aria-label="Close">&times;</button></form>
+<h2 id="mailpick-title">Email Meghan</h2>
+<p>Send your message to <span class="mailpick-addr" id="mailpick-addr">zendurancewellnessllc@gmail.com</span></p>
+<div class="mailpick-actions">
+<a id="mailpick-app" class="mp-btn mp-primary" href="mailto:zendurancewellnessllc@gmail.com">Open my email app</a>
+<a id="mailpick-gmail" class="mp-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=zendurancewellnessllc@gmail.com" target="_blank" rel="noopener">Write it in Gmail</a>
+<button type="button" id="mailpick-copy" class="mp-btn">Copy email address</button>
+</div>
+<p class="mp-status" id="mailpick-status" role="status"></p>
+</dialog>
+
 </div>
 <script>
 (function(){
@@ -548,6 +574,35 @@ a{color:#1E3B34}a:hover{color:#122520}
   document.addEventListener('click',function(e){if(drop.open&&!drop.contains(e.target))drop.open=false;});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drop.open){drop.open=false;drop.querySelector('summary').focus();}});
   window.addEventListener('hashchange',openTarget);openTarget();
+})();
+(function(){
+  var dlg=document.getElementById('mailpick');
+  if(!dlg||typeof dlg.showModal!=='function')return;
+  var ADDR='zendurancewellnessllc@gmail.com';
+  var app=document.getElementById('mailpick-app'),gmail=document.getElementById('mailpick-gmail');
+  var status=document.getElementById('mailpick-status');
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');
+    if(!a||dlg.contains(a))return;
+    e.preventDefault();
+    var m=a.getAttribute('href').match(/[?&]subject=([^&]*)/);
+    var subject=m?decodeURIComponent(m[1]):'';
+    app.href='mailto:'+ADDR+(subject?'?subject='+encodeURIComponent(subject):'');
+    gmail.href='https://mail.google.com/mail/?view=cm&fs=1&to='+ADDR+(subject?'&su='+encodeURIComponent(subject):'');
+    status.textContent='';
+    dlg.showModal();
+  });
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+  gmail.addEventListener('click',function(){setTimeout(function(){dlg.close();},0);});
+  document.getElementById('mailpick-copy').addEventListener('click',function(){
+    function done(){status.textContent='Email address copied.';}
+    function manual(){
+      var r=document.createRange();r.selectNodeContents(document.getElementById('mailpick-addr'));
+      var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      status.textContent='Address selected. Press Ctrl+C (or \u2318C on a Mac) to copy it.';
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ADDR).then(done,manual);}else{manual();}
+  });
 })();
 </script>
 </body>
