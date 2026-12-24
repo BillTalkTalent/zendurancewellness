@@ -1,3 +1,12 @@
+// Close button for the app announcement bar; remembered across the whole site.
+(function(){
+  var bar=document.getElementById('appbar'),x=document.getElementById('appbar-x');
+  if(bar&&x)x.addEventListener('click',function(){
+    bar.hidden=true;
+    try{localStorage.setItem('zw-appbar-closed','1');}catch(e){}
+  });
+})();
+
 // Email choice window for the blog pages (same behaviour as index.html).
 (function(){
   var ADDR='zendurancewellnessllc@gmail.com';

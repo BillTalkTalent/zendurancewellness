@@ -86,7 +86,12 @@ def head(title, description, canonical, image, up, extra=''):
 
 
 def header(up, home):
-    return f'''<header class="site-header">
+    return f'''<div class="appbar" id="appbar" role="region" aria-label="Announcement">
+<p><span class="appbar-tag">Coming soon</span>The Zendurance Wellness app: personalized wellness, wherever life takes you. <a href="{home}#app">Learn more</a></p>
+<button type="button" class="appbar-x" id="appbar-x" aria-label="Close announcement">&times;</button>
+</div>
+<script>try{{if(localStorage.getItem('zw-appbar-closed'))document.getElementById('appbar').hidden=true;}}catch(e){{}}</script>
+<header class="site-header">
 <nav aria-label="Main" class="nav">
 <a href="{home}#top" class="brand">
 <img src="{up}logo.png" alt="Zendurance Wellness" width="220" height="48">

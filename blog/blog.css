@@ -23,6 +23,15 @@ a{color:#1E3B34}a:hover{color:#122520}
 .nav-links a:not(.btn){text-decoration:none;font-size:15px;font-weight:500;color:#2C322F;min-height:44px;display:inline-flex;align-items:center}
 .nav-links a[aria-current="page"]{color:#1E3B34;text-decoration:underline;text-underline-offset:6px}
 
+/* app announcement bar (same as index.html) */
+.appbar{position:relative;background:#1E3B34;color:#F3F1EA;font-size:14px;line-height:1.45;padding:10px 56px;text-align:center}
+.appbar p{margin:0}
+.appbar a{color:#FFFFFF;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.appbar a:hover{color:#FFFFFF}
+.appbar-tag{margin-right:8px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C9D6CE}
+.appbar-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#F3F1EA;font-size:22px;line-height:1;cursor:pointer}
+.appbar-x:hover{background:rgba(255,255,255,.12)}
+
 /* blog index */
 .blog-intro{max-width:1200px;margin:0 auto;padding:88px 24px 40px}
 .kicker{margin:0 0 20px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4A5A53}
@@ -88,6 +97,7 @@ a{color:#1E3B34}a:hover{color:#122520}
 .mp-status{min-height:1.5em;font-size:14px!important;text-align:center}
 
 @media (max-width:640px){
+  .appbar{padding:10px 52px 10px 16px;text-align:left}
   .nav-links{gap:4px 24px}
   .blog-intro{padding-top:56px}
   .post{padding-top:40px}
