@@ -74,11 +74,6 @@
     "https://www.psychologytoday.com/us/therapists/meghan-fanning-salem-nh/1757353",
     "https://www.linkedin.com/in/meghan-fanning-ma-nrp-lmhc-lcmhc-3642a9210/"
    ],
-   "potentialAction": {
-    "@type": "ReserveAction",
-    "target": "https://api.portal.therapyappointment.com/n/public/clientRegistration?therapistId=D924F5FC70B841BEBC1A0A031C487116",
-    "name": "Book Now"
-   },
    "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Services",
@@ -237,7 +232,7 @@
      "name": "How do I get started?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Use the Book Now button to register through the client portal, or use a Learn more button to email Meghan with questions about a service."
+      "text": "Use the Request an Appointment button to email Meghan about your needs and set up your first appointment, or use a Learn more button to ask about a specific service."
      }
     },
     {
@@ -322,7 +317,7 @@ a{color:#1E3B34}a:hover{color:#122520}
 </div>
 </details>
 <a href="#faq" style="text-decoration: none; font-size: 15px; font-weight: 500; color: #2C322F">FAQ</a>
-<a href="https://api.portal.therapyappointment.com/n/public/clientRegistration?therapistId=D924F5FC70B841BEBC1A0A031C487116" target="_blank" rel="noopener" style="text-decoration: none; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #1E3B34; padding: 12px 22px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Book Now</a>
+<a href="mailto:zendurancewellnessllc@gmail.com?subject=Appointment%20request" style="text-decoration: none; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #1E3B34; padding: 12px 22px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Request an Appointment</a>
 </div>
 </nav>
 </header>
@@ -334,7 +329,7 @@ a{color:#1E3B34}a:hover{color:#122520}
 <h1 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(42px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -0.02em; color: #1B1F1D">You're the one everyone leans on.<br><em style="color: #1E3B34">Here's where you set the weight down.</em></h1>
 <p style="margin: 28px 0 0; max-width: 34em; font-size: 19px; color: #3D4440">Judgment-free therapy for individuals and couples navigating trauma, grief, life transitions, and the weight of a high-stress life.</p>
 <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px">
-<a href="https://api.portal.therapyappointment.com/n/public/clientRegistration?therapistId=D924F5FC70B841BEBC1A0A031C487116" target="_blank" rel="noopener" style="text-decoration: none; font-weight: 600; font-size: 16px; color: #FFFFFF; background: #1E3B34; padding: 16px 28px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Book Now</a>
+<a href="mailto:zendurancewellnessllc@gmail.com?subject=Appointment%20request" style="text-decoration: none; font-weight: 600; font-size: 16px; color: #FFFFFF; background: #1E3B34; padding: 16px 28px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Request an Appointment</a>
 <a href="#about" style="text-decoration: none; font-weight: 600; font-size: 16px; color: #1B1F1D; border: 1px solid #B9B6AC; padding: 16px 28px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">How I work</a>
 </div>
 </div>
@@ -501,7 +496,7 @@ a{color:#1E3B34}a:hover{color:#122520}
 </details>
 <details class="faq">
 <summary><h3 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px; line-height: 1.3">How do I get started?</h3><span class="svc-chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 1.5v9M1.5 6h9"/></svg></span></summary>
-<p style="margin: 0; padding: 0 52px 24px 0; color: #3D4440; font-size: 16px; max-width: 46em">Use the Book Now button to register through the client portal, or use a Learn more button to email Meghan with questions about a service.</p>
+<p style="margin: 0; padding: 0 52px 24px 0; color: #3D4440; font-size: 16px; max-width: 46em">Use the Request an Appointment button to email Meghan about your needs and set up your first appointment, or use a Learn more button to ask about a specific service.</p>
 </details>
 <details class="faq">
 <summary><h3 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px; line-height: 1.3">What should I do in a crisis?</h3><span class="svc-chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 1.5v9M1.5 6h9"/></svg></span></summary>
@@ -511,12 +506,13 @@ a{color:#1E3B34}a:hover{color:#122520}
 </section>
 
 <!-- CTA BAND -->
-<section style="padding: 0 24px 112px">
-<div style="max-width: 1200px; margin: 0 auto; background: #1B1F1D; color: #F3F1EA; border-radius: 24px; padding: 72px 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; box-sizing: border-box">
+<section id="get-started" style="padding: 0 24px 112px">
+<div style="max-width: 1200px; margin: 0 auto; background: #1B1F1D; color: #F3F1EA; border-radius: 24px; padding: clamp(40px, 8vw, 72px) clamp(24px, 6vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; box-sizing: border-box">
 <div style="flex: 1 1 480px; min-width: 0">
-<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; color: #FFFFFF">You've taken care of everyone else. Let's make room for you.</h2>
+<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; color: #FFFFFF">Ready to get started?</h2>
+<p style="margin: 16px 0 0; font-size: 18px; color: #E4E8E2; max-width: 34em">Reach out to discuss your needs, explore available services, and schedule your first appointment.</p>
 </div>
-<a href="mailto:zendurancewellnessllc@gmail.com?subject=Scheduling%20a%20time" style="text-decoration: none; font-weight: 600; font-size: 16px; color: #1B1F1D; background: #F3F1EA; padding: 18px 30px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Schedule a time</a>
+<a href="mailto:zendurancewellnessllc@gmail.com?subject=Appointment%20request" style="text-decoration: none; font-weight: 600; font-size: 16px; color: #1B1F1D; background: #F3F1EA; padding: 18px 30px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; white-space: nowrap">Request an Appointment</a>
 </div>
 </section>
 
@@ -529,7 +525,6 @@ a{color:#1E3B34}a:hover{color:#122520}
 <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <a href="https://www.psychologytoday.com/us/therapists/meghan-fanning-salem-nh/1757353" target="_blank" rel="noopener">Psychology Today profile</a>
 <a href="https://www.linkedin.com/in/meghan-fanning-ma-nrp-lmhc-lcmhc-3642a9210/" target="_blank" rel="noopener">LinkedIn</a>
-<a href="https://api.portal.therapyappointment.com/n/public/clientRegistration?therapistId=D924F5FC70B841BEBC1A0A031C487116" target="_blank" rel="noopener">Therapy Appointment</a>
 </div>
 <div style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E2DFD7; border-radius: 12px; padding: 20px 24px">
 <div style="font-weight: 600; color: #1B1F1D">In Crisis</div>
