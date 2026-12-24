@@ -291,6 +291,20 @@ a{color:#1E3B34}a:hover{color:#122520}
 .faq[open] .svc-chev{transform:rotate(45deg);background:#1E3B34;border-color:#1E3B34;color:#FFFFFF}
 @media (max-width:640px){.faq>p{padding-right:0!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* app announcement bar and coming-soon card */
+.appbar{position:relative;background:#1E3B34;color:#F3F1EA;font-size:14px;line-height:1.45;padding:10px 56px;text-align:center}
+.appbar p{margin:0}
+.appbar a{color:#FFFFFF;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.appbar a:hover{color:#FFFFFF}
+.appbar-tag{margin-right:8px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C9D6CE}
+.appbar-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#F3F1EA;font-size:22px;line-height:1;cursor:pointer}
+.appbar-x:hover{background:rgba(255,255,255,.12)}
+.appcard{background:#FFFFFF;border:1px solid #E2DFD7;border-radius:24px;padding:clamp(40px,7vw,72px) clamp(24px,6vw,64px);text-align:center}
+.appcard-kicker{margin:0 0 20px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4A5A53}
+.appcard h2{margin:0 auto;max-width:16em;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(32px,3.8vw,48px);line-height:1.1;letter-spacing:-.015em}
+.appcard p.appcard-body{margin:20px auto 0;max-width:34em;font-size:18px;color:#3D4440}
+.appcard p.appcard-note{margin:24px 0 0;font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:21px;color:#1E3B34}
+@media (max-width:640px){.appbar{padding:10px 52px 10px 16px;text-align:left}}
 /* email choice window */
 .mailpick{border:0;border-radius:20px;padding:40px 32px 32px;width:min(440px,calc(100vw - 32px));box-sizing:border-box;background:#FFFFFF;color:#1B1F1D;font-family:'Figtree',system-ui,sans-serif;box-shadow:0 24px 60px rgba(27,31,29,.25)}
 .mailpick::backdrop{background:rgba(27,31,29,.45)}
@@ -309,6 +323,13 @@ a{color:#1E3B34}a:hover{color:#122520}
 </head>
 <body>
 <div style="font-family: 'Figtree', system-ui, sans-serif; color: #1B1F1D; background: #F7F6F2; font-size: 17px; line-height: 1.6">
+
+<!-- APP ANNOUNCEMENT -->
+<div class="appbar" id="appbar" role="region" aria-label="Announcement">
+<p><span class="appbar-tag">Coming soon</span>The Zendurance Wellness app: personalized wellness, wherever life takes you. <a href="#app">Learn more</a></p>
+<button type="button" class="appbar-x" id="appbar-x" aria-label="Close announcement">&times;</button>
+</div>
+<script>try{if(localStorage.getItem('zw-appbar-closed'))document.getElementById('appbar').hidden=true;}catch(e){}</script>
 
 <!-- NAV -->
 <header style="border-bottom: 1px solid #E2DFD7; background: #F7F6F2">
@@ -475,6 +496,16 @@ a{color:#1E3B34}a:hover{color:#122520}
 </div>
 </section>
 
+<!-- APP -->
+<section id="app" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px 0">
+<div class="appcard">
+<p class="appcard-kicker">Coming soon · The Zendurance Wellness app</p>
+<h2>Personalized Wellness. Wherever Life Takes You.</h2>
+<p class="appcard-body">An innovative app bringing together integrative personal development, performance, mind-body wellness, and personalized resources to support your unique journey.</p>
+<p class="appcard-note">Currently in development. Stay tuned!</p>
+</div>
+</section>
+
 <!-- FAQ -->
 <section id="faq" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px">
 <p style="margin: 0 0 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #4A5A53">FAQ</p>
@@ -575,6 +606,13 @@ a{color:#1E3B34}a:hover{color:#122520}
   document.addEventListener('click',function(e){if(drop.open&&!drop.contains(e.target))drop.open=false;});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drop.open){drop.open=false;drop.querySelector('summary').focus();}});
   window.addEventListener('hashchange',openTarget);openTarget();
+})();
+(function(){
+  var bar=document.getElementById('appbar'),x=document.getElementById('appbar-x');
+  if(bar&&x)x.addEventListener('click',function(){
+    bar.hidden=true;
+    try{localStorage.setItem('zw-appbar-closed','1');}catch(e){}
+  });
 })();
 (function(){
   var dlg=document.getElementById('mailpick');
