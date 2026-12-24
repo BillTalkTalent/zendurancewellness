@@ -2,7 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://zendurancewellness.com/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zendurancewellness.com/meghan.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zendurancewellness.com/blog/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://zendurancewellness.com/blog/i-wish-i-didnt-have-to-be-this-strong/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://zendurancewellness.com/blog/images/i-wish-i-didnt-have-to-be-this-strong.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zendurancewellness.com/blog/my-brain-doesnt-feel-safe/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://zendurancewellness.com/blog/images/my-brain-doesnt-feel-safe.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zendurancewellness.com/blog/a-new-space-on-substack/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://zendurancewellness.com/blog/taking-care-of-yourself-isnt-selfish/</loc>
+    <lastmod>2026-08-28</lastmod>
+  </url>
+  <url>
+    <loc>https://zendurancewellness.com/blog/why-are-we-trying-to-save-the-world/</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://zendurancewellness.com/blog/provider-burnout-is-a-nervous-system-problem/</loc>
+    <lastmod>2026-08-16</lastmod>
+    <image:image><image:loc>https://zendurancewellness.com/blog/images/provider-burnout-is-a-nervous-system-problem.jpg</image:loc></image:image>
   </url>
 </urlset>
