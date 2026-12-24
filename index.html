@@ -592,7 +592,11 @@ a{color:#1E3B34}a:hover{color:#122520}
     status.textContent='';
     dlg.showModal();
   });
-  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+  dlg.addEventListener('click',function(e){
+    if(e.target!==dlg)return;
+    var r=dlg.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();
+  });
   gmail.addEventListener('click',function(){setTimeout(function(){dlg.close();},0);});
   document.getElementById('mailpick-copy').addEventListener('click',function(){
     function done(){status.textContent='Email address copied.';}
